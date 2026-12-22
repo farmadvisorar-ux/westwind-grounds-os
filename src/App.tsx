@@ -64,13 +64,13 @@ type NavTab =
   | 'logs'
   | 'contract';
 
-const STORAGE_KEY = 'westwind_grounds_os_v2';
+const STORAGE_KEY = 'westwind_grounds_os_v3';
 
 function readInitialRole(): RoleMode {
   const params = new URLSearchParams(window.location.search);
   const m = params.get('mode');
-  if (m === 'board' || m === 'provider' || m === 'admin') return m;
-  return 'admin';
+  if (m === 'admin' || m === 'provider' || m === 'board') return m;
+  return 'board';
 }
 
 interface PersistedState {
@@ -465,36 +465,40 @@ export function App() {
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
-                <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
-                  {(
-                    [
-                      ['admin', 'Admin'],
-                      ['provider', 'Crew'],
-                      ['board', 'HOA Link'],
-                    ] as const
-                  ).map(([r, label]) => (
-                    <button
-                      key={r}
-                      onClick={() => switchRole(r)}
-                      className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                        role === r
-                          ? 'bg-white text-slate-900 shadow-xs font-bold'
-                          : 'text-slate-500 hover:text-slate-800'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                {role === 'admin' && (
+                  <>
+                    <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
+                      {(
+                        [
+                          ['admin', 'Admin'],
+                          ['provider', 'Crew'],
+                          ['board', 'HOA Link'],
+                        ] as const
+                      ).map(([r, label]) => (
+                        <button
+                          key={r}
+                          onClick={() => switchRole(r)}
+                          className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                            role === r
+                              ? 'bg-white text-slate-900 shadow-xs font-bold'
+                              : 'text-slate-500 hover:text-slate-800'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
 
-                <button
-                  onClick={() => setShareOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer"
-                  aria-label="Share links"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Share</span>
-                </button>
+                    <button
+                      onClick={() => setShareOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer"
+                      aria-label="Share links"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Share</span>
+                    </button>
+                  </>
+                )}
 
                 {role === 'board' ? (
                   <button
@@ -518,28 +522,30 @@ export function App() {
               </div>
             </div>
 
-            {/* Mobile-only Role Switch Pill Bar */}
-            <div className="sm:hidden grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
-              {(
-                [
-                  ['admin', 'Admin'],
-                  ['provider', 'Crew Log'],
-                  ['board', 'HOA'],
-                ] as const
-              ).map(([r, label]) => (
-                <button
-                  key={r}
-                  onClick={() => switchRole(r)}
-                  className={`py-1.5 rounded-lg transition cursor-pointer ${
-                    role === r
-                      ? 'bg-[#0e2620] text-white shadow-xs'
-                      : 'text-slate-600'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {/* Mobile-only Role Switch Pill Bar (Admin view only) */}
+            {role === 'admin' && (
+              <div className="sm:hidden grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+                {(
+                  [
+                    ['admin', 'Admin'],
+                    ['provider', 'Crew Log'],
+                    ['board', 'HOA'],
+                  ] as const
+                ).map(([r, label]) => (
+                  <button
+                    key={r}
+                    onClick={() => switchRole(r)}
+                    className={`py-1.5 rounded-lg transition cursor-pointer ${
+                      role === r
+                        ? 'bg-[#0e2620] text-white shadow-xs'
+                        : 'text-slate-600'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </header>
 
@@ -547,7 +553,8 @@ export function App() {
         <main className="flex-1 p-4 sm:p-6 pb-24 lg:pb-8 max-w-7xl w-full mx-auto space-y-5">
           {activeTab === 'overview' && (
             <>
-              {/* Dedicated Portal Links Strip */}
+              {/* Dedicated Portal Links Strip (Admin only) */}
+              {role === 'admin' && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="bg-white rounded-2xl border border-sky-200 p-4 shadow-xs flex flex-col justify-between gap-3">
                   <div className="flex items-start gap-2.5">
@@ -645,18 +652,19 @@ export function App() {
                   </div>
                 </div>
               </div>
+              )}
 
               {/* KPI Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Service Area
+                    Proposal Pricing
                   </div>
-                  <div className="text-xl font-extrabold text-slate-900 mt-1">
-                    Western Sky
+                  <div className="text-xl font-extrabold font-mono-num text-slate-900 mt-1">
+                    $26,225/yr
                   </div>
-                  <div className="text-[11px] text-emerald-700 font-semibold mt-1">
-                    Highlighted-areas scope · Elgin, TX
+                  <div className="text-[11px] text-emerald-700 font-semibold mt-1 font-mono-num">
+                    $2,185.42/mo · Firm Dec 25
                   </div>
                 </div>
 
@@ -741,7 +749,11 @@ export function App() {
                     </button>
                   </div>
                   <div className="space-y-2.5 flex-1">
-                    {state.logs.slice(0, 5).map((log) => (
+                    {state.logs.length === 0 ? (
+                      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center text-xs text-slate-500">
+                        No service logs recorded yet. Logs and before/after photos appear here once service begins.
+                      </div>
+                    ) : state.logs.slice(0, 5).map((log) => (
                       <div
                         key={log.id}
                         className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 hover:border-slate-200 transition"
@@ -1064,7 +1076,11 @@ export function App() {
               </div>
 
               <div className="divide-y divide-slate-100">
-                {displayedLogs.map((log) => (
+                {displayedLogs.length === 0 ? (
+                  <div className="p-8 text-center text-xs text-slate-500">
+                    No service logs or photos recorded yet. Completed visits and before/after photos appear here once service begins.
+                  </div>
+                ) : displayedLogs.map((log) => (
                   <div key={log.id} className="p-4 hover:bg-slate-50/60 transition space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">

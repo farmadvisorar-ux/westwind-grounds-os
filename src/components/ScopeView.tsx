@@ -39,17 +39,17 @@ export function ScopeView() {
             Westwind Community — Western Sky Blvd, Elgin, TX 78621
           </h2>
           <p className="text-xs text-emerald-100/80 mt-1">
-            Off US-290 (Travis County side) · Managed by {CONTRACT_PROFILE.managementCompany} ·
-            Meeting point: {CONTRACT_PROFILE.meetingPoint}
+            Highlighted common areas, internal cul-de-sacs, entrance corridors &amp; park-green areas ·{' '}
+            <strong>Private residential yards excluded</strong> · Managed by {CONTRACT_PROFILE.managementCompany}
           </p>
         </div>
         <div className="rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-right">
           <div className="text-[10px] uppercase tracking-wider font-bold text-emerald-200">
-            Annual Service Scope
+            Proposal Pricing
           </div>
-          <div className="text-xl font-extrabold font-mono-num">42 visits/yr</div>
-          <div className="text-[11px] text-emerald-100/70 font-mono-num">
-            8 cu yd mulch · 12 trees
+          <div className="text-xl font-extrabold font-mono-num">$26,225/yr</div>
+          <div className="text-[11px] text-emerald-100/80 font-mono-num">
+            $2,185.42/mo · Firm thru Dec 25, 2026
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ import {
   googleStreetViewUrl,
   haversineDistanceFeet,
 } from '../utils/geo';
-import { ENTRANCE_ZONE_POLYGON, MAP_CENTER } from '../data/seedData';
+import { MAP_CENTER } from '../data/seedData';
 
 interface InteractiveMapViewProps {
   assets: GeoAsset[];
@@ -131,6 +131,7 @@ export function InteractiveMapView({
       center: MAP_CENTER,
       zoom: compact ? 16 : 17,
       zoomControl: true,
+      scrollWheelZoom: false,
     });
     const cfg = BASE_LAYERS.satellite;
     tileRef.current = L.tileLayer(cfg.url, {
@@ -188,20 +189,7 @@ export function InteractiveMapView({
     const layer = zoneLayerRef.current;
     if (!layer) return;
     layer.clearLayers();
-    if (!showZone) return;
-
-    const poly = L.polygon(ENTRANCE_ZONE_POLYGON, {
-      color: '#10b981',
-      weight: 2.5,
-      dashArray: '6 6',
-      fillColor: '#10b981',
-      fillOpacity: 0.14,
-    });
-    poly.bindTooltip(
-      '<div style="font-size:11px;font-weight:700;">Highlighted Service Zone<br/><span style="font-weight:500;color:#475569;">Western Sky Blvd reference area</span></div>',
-      { sticky: true }
-    );
-    poly.addTo(layer);
+    // Removed approximate rectangle overlay that crossed US-290; verify exact service boundaries in Google Earth 3D.
   }, [showZone]);
 
   useEffect(() => {
@@ -359,17 +347,6 @@ export function InteractiveMapView({
                 <Layers className="w-3 h-3" /> {BASE_LAYERS[id].label}
               </button>
             ))}
-
-            <button
-              onClick={() => setShowZone((v) => !v)}
-              className={`shrink-0 px-2.5 py-2 sm:py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${
-                showZone
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                  : 'bg-slate-100 text-slate-600'
-              }`}
-            >
-              Zone
-            </button>
 
             <button
               onClick={handleLocateMe}

@@ -132,8 +132,15 @@ export interface ContractProfile {
   treeCount: number;
   mulchCuYdPerYear: number;
   annualVisits: number;
-  proposalSentDate: string;
+  annualPrice: number;
+  monthlyInvoice: number;
+  taxAndFees: string;
   proposalFirmThrough: string;
+  providerName: string;
+  providerPhoneNote: string;
+  tdaLicenseNote: string;
+  irrigatorLicenseNote: string;
+  proposalSentDate: string;
   approvalStatus: string;
   startDateStatus: string;
   termStatus: string;

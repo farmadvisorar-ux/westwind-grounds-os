@@ -67,15 +67,15 @@ export function ContractContactsView() {
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Service Scope</div>
-            <div className="font-bold text-slate-900 mt-1">Westwind Community Grounds</div>
-            <div className="text-[11px] text-slate-500">Western Sky Blvd off US-290</div>
+            <div className="text-[10px] uppercase font-bold text-slate-400">Proposal Pricing</div>
+            <div className="text-lg font-extrabold font-mono-num text-slate-900 mt-0.5">$26,225/yr</div>
+            <div className="text-[11px] text-emerald-700 font-semibold">$2,185.42/mo · No tax/fees</div>
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Documentation</div>
-            <div className="font-bold text-emerald-700 mt-1">Before / After Photos</div>
-            <div className="text-[11px] text-slate-500">Available on request in portal</div>
+            <div className="text-[10px] uppercase font-bold text-slate-400">Firm Through</div>
+            <div className="font-bold text-slate-900 mt-1">Dec 25, 2026</div>
+            <div className="text-[11px] text-slate-500">Sent Dec 17, 2026</div>
           </div>
         </div>
 
@@ -83,7 +83,15 @@ export function ContractContactsView() {
           <div className="rounded-xl border border-slate-200/70 p-3.5 space-y-1.5">
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Service Area</span>
-              <span className="font-bold text-slate-900">Westwind Community Grounds</span>
+              <span className="font-bold text-slate-900 text-right">Highlighted common, cul-de-sac, corridor &amp; park-green areas</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-500">Excluded</span>
+              <span className="font-bold text-slate-700">Private residential yards excluded</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-500">Bed Maintenance</span>
+              <span className="font-bold text-slate-900">Biweekly</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Management</span>
@@ -97,8 +105,16 @@ export function ContractContactsView() {
 
           <div className="rounded-xl border border-slate-200/70 p-3.5 space-y-1.5">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Turf Scope</span>
-              <span className="font-bold text-slate-900">Highlighted areas</span>
+              <span className="text-slate-500">Service Provider</span>
+              <span className="font-bold text-slate-900">{CONTRACT_PROFILE.providerName}</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-500">Dallas Phone</span>
+              <span className="font-semibold text-amber-700">{CONTRACT_PROFILE.providerPhoneNote}</span>
+            </div>
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-500">TDA / Irrigator</span>
+              <span className="font-semibold text-amber-700 text-right">On file — verify # prior to award</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Trees & Mulch</span>
