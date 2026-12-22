@@ -182,7 +182,65 @@ export function ScheduleView({ schedule, role, onAdjustCompleted }: ScheduleView
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card List */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {schedule.map((row) => {
+            const done = row.completedVisits >= row.plannedVisits;
+            return (
+              <div key={row.id} className="p-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-extrabold text-slate-900">{row.month}</span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        row.season === 'growing'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-sky-50 text-sky-700 border border-sky-200'
+                      }`}
+                    >
+                      {row.cadence}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    {row.milestone || row.note} · Planned: <strong>{row.plannedVisits}</strong>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {role !== 'board' && (
+                    <button
+                      onClick={() => onAdjustCompleted(row.id, -1)}
+                      disabled={row.completedVisits <= 0}
+                      className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      aria-label={`Decrement ${row.month} visits`}
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <span
+                    className={`font-mono-num text-sm font-extrabold w-8 text-center ${
+                      done ? 'text-emerald-700' : 'text-slate-900'
+                    }`}
+                  >
+                    {row.completedVisits}
+                  </span>
+                  {role !== 'board' && (
+                    <button
+                      onClick={() => onAdjustCompleted(row.id, 1)}
+                      disabled={row.completedVisits >= row.plannedVisits + 2}
+                      className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 disabled:opacity-30 flex items-center justify-center cursor-pointer"
+                      aria-label={`Increment ${row.month} visits`}
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">

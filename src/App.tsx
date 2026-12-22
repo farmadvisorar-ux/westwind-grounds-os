@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Map as MapIcon,
   MapPin,
+  Menu,
   MessageSquarePlus,
   Share2,
   ShieldCheck,
@@ -130,6 +131,7 @@ export function App() {
   const [assetFilter, setAssetFilter] = useState<string>('all');
   const [logFilter, setLogFilter] = useState<string>('all');
   const [copiedRoleLink, setCopiedRoleLink] = useState<RoleMode | null>(null);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -433,75 +435,110 @@ export function App() {
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 sm:px-6 py-3">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
-                  {navItems.find((n) => n.id === activeTab)?.label}
-                </h1>
-                {role === 'board' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                    <Eye className="w-3 h-3" /> Read-Only
-                  </span>
-                )}
-                {role === 'provider' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
-                    <Wrench className="w-3 h-3" /> Crew Mode
-                  </span>
+        <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-3.5 sm:px-6 py-2.5 sm:py-3 safe-pt">
+          <div className="max-w-7xl mx-auto space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="lg:hidden w-8 h-8 rounded-xl bg-[#0e2620] text-emerald-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+                  WW
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <h1 className="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
+                      {navItems.find((n) => n.id === activeTab)?.label}
+                    </h1>
+                    {role === 'board' && (
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        <Eye className="w-3 h-3" /> HOA Portal
+                      </span>
+                    )}
+                    {role === 'provider' && (
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
+                        <Wrench className="w-3 h-3" /> Crew Mode
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">
+                    {CONTRACT_PROFILE.communityName} · {CONTRACT_PROFILE.cityStateZip}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
+                  {(
+                    [
+                      ['admin', 'Admin'],
+                      ['provider', 'Crew'],
+                      ['board', 'HOA Link'],
+                    ] as const
+                  ).map(([r, label]) => (
+                    <button
+                      key={r}
+                      onClick={() => switchRole(r)}
+                      className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+                        role === r
+                          ? 'bg-white text-slate-900 shadow-xs font-bold'
+                          : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => setShareOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer"
+                  aria-label="Share links"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Share</span>
+                </button>
+
+                {role === 'board' ? (
+                  <button
+                    onClick={() => setActiveTab('feedback')}
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
+                  >
+                    <MessageSquarePlus className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Submit Feedback</span>
+                    <span className="sm:hidden">Feedback</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setLogModal({ open: true, asset: null })}
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
+                  >
+                    <ClipboardPlus className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Log Service</span>
+                    <span className="sm:hidden">Log</span>
+                  </button>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500 truncate">
-                {CONTRACT_PROFILE.communityName} · {CONTRACT_PROFILE.streetCorridor},{' '}
-                {CONTRACT_PROFILE.cityStateZip} · {CONTRACT_PROFILE.managementCompany}
-              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="hidden sm:flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-semibold">
-                {(
-                  [
-                    ['admin', 'Admin'],
-                    ['provider', 'Crew'],
-                    ['board', 'Board Link'],
-                  ] as const
-                ).map(([r, label]) => (
-                  <button
-                    key={r}
-                    onClick={() => switchRole(r)}
-                    className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                      role === r
-                        ? 'bg-white text-slate-900 shadow-xs font-bold'
-                        : 'text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                onClick={() => setShareOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition cursor-pointer"
-              >
-                <Share2 className="w-3.5 h-3.5" /> Share
-              </button>
-
-              {role === 'board' ? (
+            {/* Mobile-only Role Switch Pill Bar */}
+            <div className="sm:hidden grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+              {(
+                [
+                  ['admin', 'Admin'],
+                  ['provider', 'Crew Log'],
+                  ['board', 'HOA'],
+                ] as const
+              ).map(([r, label]) => (
                 <button
-                  onClick={() => setActiveTab('feedback')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
+                  key={r}
+                  onClick={() => switchRole(r)}
+                  className={`py-1.5 rounded-lg transition cursor-pointer ${
+                    role === r
+                      ? 'bg-[#0e2620] text-white shadow-xs'
+                      : 'text-slate-600'
+                  }`}
                 >
-                  <MessageSquarePlus className="w-3.5 h-3.5" /> Submit Feedback
+                  {label}
                 </button>
-              ) : (
-                <button
-                  onClick={() => setLogModal({ open: true, asset: null })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
-                >
-                  <ClipboardPlus className="w-3.5 h-3.5" /> Log Service
-                </button>
-              )}
+              ))}
             </div>
           </div>
         </header>
@@ -816,19 +853,19 @@ export function App() {
                     trees
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-0.5">
                   {[
                     ['all', 'All'],
                     ['entrance_turf', 'Turf'],
                     ['monument', 'Monuments'],
                     ['bed', 'Beds'],
                     ['tree_group', '12 Trees'],
-                    ['confirm_on_site', 'Confirm On Site'],
+                    ['confirm_on_site', 'Site Check'],
                   ].map(([k, label]) => (
                     <button
                       key={k}
                       onClick={() => setAssetFilter(k)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                      className={`shrink-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                         assetFilter === k
                           ? 'bg-[#0e2620] text-white'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -840,7 +877,76 @@ export function App() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-slate-100">
+                {displayedAssets.map((a) => (
+                  <div key={a.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
+                          {a.code}
+                        </span>
+                        <div className="text-sm font-extrabold text-slate-900 mt-1">{a.name}</div>
+                        <div className="text-[11px] text-slate-500">
+                          {a.zone}
+                          {a.quantityLabel ? ` · ${a.quantityLabel}` : ''}
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                          a.status === 'confirm_on_site'
+                            ? 'bg-amber-100 text-amber-800'
+                            : a.status === 'issue'
+                              ? 'bg-red-100 text-red-700'
+                              : a.status === 'completed'
+                                ? 'bg-emerald-100 text-emerald-700'
+                                : 'bg-sky-100 text-sky-800'
+                        }`}
+                      >
+                        {a.status.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{a.notes}</p>
+                    <div className="font-mono-num text-[10px] text-slate-400">
+                      {a.lat.toFixed(5)}, {a.lng.toFixed(5)}
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      <button
+                        onClick={() => handleJumpToMap(a.lat, a.lng)}
+                        className="py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-[11px] cursor-pointer"
+                      >
+                        Map
+                      </button>
+                      <a
+                        href={googleEarthUrl(a.lat, a.lng)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-center py-2 rounded-xl bg-[#0e2620] text-white font-bold text-[11px]"
+                      >
+                        Earth 3D
+                      </a>
+                      {role !== 'board' ? (
+                        <button
+                          onClick={() => setLogModal({ open: true, asset: a })}
+                          className="py-2 rounded-xl bg-emerald-600 text-white font-bold text-[11px] cursor-pointer"
+                        >
+                          Log
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => setActiveTab('feedback')}
+                          className="py-2 rounded-xl bg-emerald-600 text-white font-bold text-[11px] cursor-pointer"
+                        >
+                          Feedback
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 text-slate-500 uppercase tracking-wider text-[10px]">
@@ -927,8 +1033,8 @@ export function App() {
                     Photos provided on request · GPS distance stamped from entrance pin
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex gap-1">
+                <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto no-scrollbar pb-0.5">
+                  <div className="flex gap-1 shrink-0">
                     {[
                       ['all', 'All'],
                       ['photos', 'Photos'],
@@ -939,7 +1045,7 @@ export function App() {
                       <button
                         key={k}
                         onClick={() => setLogFilter(k)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
+                        className={`shrink-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
                           logFilter === k
                             ? 'bg-[#0e2620] text-white'
                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -951,7 +1057,7 @@ export function App() {
                   </div>
                   <button
                     onClick={handleExportCsv}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer"
                   >
                     <Download className="w-3 h-3" /> CSV
                   </button>
@@ -1053,38 +1159,106 @@ export function App() {
         </main>
 
         {/* Mobile Bottom Navigation */}
-        <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-1 py-1.5 flex items-center justify-around z-30">
-          {navItems.slice(0, 5).map((item) => {
-            const active = activeTab === item.id;
+        <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-1 pt-1.5 safe-pb flex items-center justify-around z-30">
+          {(
+            [
+              ['overview', 'Home', <LayoutDashboard className="w-5 h-5" />],
+              ['map', 'Map', <MapIcon className="w-5 h-5" />],
+              ['feedback', 'Feedback', <MessageSquarePlus className="w-5 h-5" />],
+              ['logs', 'Logs', <Activity className="w-5 h-5" />],
+            ] as [NavTab, string, React.ReactNode][]
+          ).map(([id, label, icon]) => {
+            const active = activeTab === id;
             return (
               <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold cursor-pointer ${
+                key={id}
+                onClick={() => {
+                  setActiveTab(id);
+                  setMobileMoreOpen(false);
+                }}
+                className={`relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer min-w-[60px] ${
                   active ? 'text-emerald-700 bg-emerald-50' : 'text-slate-500'
                 }`}
               >
-                {item.icon}
-                <span>{item.label.split(' ')[0]}</span>
+                {icon}
+                <span>{label}</span>
+                {id === 'feedback' && openFeedbackCount > 0 && (
+                  <span className="absolute top-1 right-2.5 w-2 h-2 rounded-full bg-emerald-500" />
+                )}
               </button>
             );
           })}
           <button
-            onClick={() => setActiveTab('contract')}
-            className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold cursor-pointer ${
-              activeTab === 'contract' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-500'
+            onClick={() => setMobileMoreOpen((v) => !v)}
+            className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer min-w-[60px] ${
+              mobileMoreOpen || ['schedule', 'scope', 'assets', 'contract'].includes(activeTab)
+                ? 'text-emerald-700 bg-emerald-50'
+                : 'text-slate-500'
             }`}
           >
-            <Building2 className="w-4 h-4" />
-            <span>Pack</span>
+            <Menu className="w-5 h-5" />
+            <span>More</span>
           </button>
         </nav>
+
+        {/* Mobile "More" Drawer Sheet */}
+        {mobileMoreOpen && (
+          <div
+            className="no-print lg:hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs flex items-end"
+            onClick={() => setMobileMoreOpen(false)}
+          >
+            <div
+              className="w-full bg-white rounded-t-3xl p-5 space-y-3 safe-pb shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-1" />
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-extrabold text-slate-900">More Sections</h3>
+                <button
+                  onClick={() => setMobileMoreOpen(false)}
+                  className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                {navItems
+                  .filter((n) => ['schedule', 'scope', 'assets', 'contract'].includes(n.id))
+                  .map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setActiveTab(item.id);
+                        setMobileMoreOpen(false);
+                      }}
+                      className={`flex items-center gap-2.5 p-3.5 rounded-2xl border text-left text-xs font-bold cursor-pointer ${
+                        activeTab === item.id
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                          : 'bg-slate-50 border-slate-200 text-slate-800'
+                      }`}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+              </div>
+              <a
+                href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 480)}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full py-3 rounded-2xl bg-[#0e2620] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+              >
+                Open Google Earth 3D <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Asset Detail Drawer */}
       {selectedAsset && (
-        <div className="fixed inset-0 z-[950] bg-slate-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-3">
+        <div className="fixed inset-0 z-[950] bg-slate-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-3 safe-pb">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800">
