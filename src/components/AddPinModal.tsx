@@ -96,7 +96,7 @@ export function AddPinModal({
                 onChange={(e) => setCategory(e.target.value as AssetCategory)}
                 className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold"
               >
-                <option value="entrance_turf">Entrance Turf</option>
+                <option value="entrance_turf">Highlighted Turf Area</option>
                 <option value="monument">Monument</option>
                 <option value="bed">Bed / Mulch</option>
                 <option value="tree_group">Entrance Tree(s)</option>

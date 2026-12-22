@@ -198,7 +198,7 @@ export function InteractiveMapView({
       fillOpacity: 0.14,
     });
     poly.bindTooltip(
-      '<div style="font-size:11px;font-weight:700;">Entrance Service Zone (~1 ac est.)<br/><span style="font-weight:500;color:#475569;">Western Sky Blvd reference boundary</span></div>',
+      '<div style="font-size:11px;font-weight:700;">Highlighted Service Zone<br/><span style="font-weight:500;color:#475569;">Western Sky Blvd reference area</span></div>',
       { sticky: true }
     );
     poly.addTo(layer);
@@ -483,7 +483,7 @@ export function InteractiveMapView({
       {!compact && (
         <div className="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 px-1">
           <span>
-            Center coordinates reflect Western Sky Blvd off US-290, Elgin, TX 78621 (approx.). Verify exact pins & ~1 acre entrance turf during the Westwind Park walkthrough.
+            Center coordinates reflect Western Sky Blvd off US-290, Elgin, TX 78621 (approx.). Verify exact pins & highlighted service areas during the Westwind Park walkthrough.
           </span>
           <a
             href={googleMapsUrl(MAP_CENTER[0], MAP_CENTER[1])}

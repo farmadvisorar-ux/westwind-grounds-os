@@ -415,7 +415,7 @@ export function App() {
 
         <div className="p-4 border-t border-white/10 space-y-2 text-[11px]">
           <div className="rounded-xl bg-white/6 p-3 border border-white/10">
-            <div className="text-emerald-300 font-bold">Entrance Operations</div>
+            <div className="text-emerald-300 font-bold">Westwind Operations</div>
             <div className="text-emerald-100/80 mt-0.5 font-mono-num">
               42 visits/yr · 8 yd³ mulch
             </div>
@@ -656,7 +656,7 @@ export function App() {
                     Western Sky
                   </div>
                   <div className="text-[11px] text-emerald-700 font-semibold mt-1">
-                    ~1 ac turf · Elgin, TX
+                    Highlighted-areas scope · Elgin, TX
                   </div>
                 </div>
 
@@ -705,11 +705,11 @@ export function App() {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
                       <h2 className="text-sm font-extrabold text-slate-900">
-                        Entrance Areas Satellite GIS & Google Earth Map
+                        Westwind Community Satellite GIS & Google Earth Map
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Western Sky Blvd off US-290 · Meeting point: Westwind Park · ~1 ac entrance
-                        turf est.
+                        Western Sky Blvd off US-290 · Meeting point: Westwind Park · Highlighted
+                        service areas
                       </p>
                     </div>
                     <button
@@ -849,8 +849,7 @@ export function App() {
                     Entrance GPS Pins ({displayedAssets.length})
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Westwind Park meeting point, ~1 ac turf estimate, monuments, entrance beds & 12
-                    trees
+                    Westwind Park meeting point, highlighted turf areas, monuments, beds & 12 trees
                   </p>
                 </div>
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto pb-0.5">

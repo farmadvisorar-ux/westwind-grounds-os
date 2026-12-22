@@ -12,7 +12,7 @@ import { CONTRACT_PROFILE, EXCLUDED_ADDONS, INCLUDED_SCOPE } from '../data/seedD
 
 const WALKTHROUGH_ITEMS = [
   'Meet at Westwind Park meeting point with SpectrumAM / board contact',
-  'Walk & confirm exact ~1 acre entrance turf boundary (acreage wrinkle)',
+  'Walk & confirm highlighted service areas across Westwind Community',
   'Tag/count all 12 entrance trees included in annual pruning scope',
   'Verify monument beds & median flare boundaries for 8 cu yd mulch/yr',
   'Agree on preferred visit weekday and seasonal cadence (42 visits/yr)',

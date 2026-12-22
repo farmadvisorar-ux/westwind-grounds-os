@@ -97,8 +97,8 @@ export function ContractContactsView() {
 
           <div className="rounded-xl border border-slate-200/70 p-3.5 space-y-1.5">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Estimated Turf</span>
-              <span className="font-bold text-amber-700">~1 ac (confirm on site)</span>
+              <span className="text-slate-500">Turf Scope</span>
+              <span className="font-bold text-slate-900">Highlighted areas</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Trees & Mulch</span>
