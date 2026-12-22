@@ -1,19 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
-  AlertTriangle,
   Building2,
   Calendar,
   Camera,
+  Check,
   ClipboardCheck,
   ClipboardPlus,
+  Copy,
   Download,
   ExternalLink,
   Eye,
   LayoutDashboard,
   Map as MapIcon,
   MapPin,
+  MessageSquarePlus,
   Share2,
+  ShieldCheck,
   Trees,
   Wrench,
   X,
@@ -21,11 +24,19 @@ import {
 import {
   CONTRACT_PROFILE,
   INITIAL_ASSETS,
+  INITIAL_FEEDBACK,
   INITIAL_LOGS,
   INITIAL_SCHEDULE,
   MAP_CENTER,
 } from './data/seedData';
-import type { GeoAsset, MonthlyTemplateRow, RoleMode, ServiceLog } from './types';
+import type {
+  FeedbackStatus,
+  GeoAsset,
+  HoaFeedbackItem,
+  MonthlyTemplateRow,
+  RoleMode,
+  ServiceLog,
+} from './types';
 import {
   csvEscape,
   formatShortDate,
@@ -36,14 +47,23 @@ import {
 import { InteractiveMapView } from './components/InteractiveMapView';
 import { ScheduleView } from './components/ScheduleView';
 import { ScopeView } from './components/ScopeView';
+import { HoaFeedbackView } from './components/HoaFeedbackView';
 import { ContractContactsView } from './components/ContractContactsView';
 import { ServiceLogModal } from './components/ServiceLogModal';
 import { ShareLinksModal } from './components/ShareLinksModal';
 import { AddPinModal } from './components/AddPinModal';
 
-type NavTab = 'overview' | 'map' | 'schedule' | 'scope' | 'assets' | 'logs' | 'contract';
+type NavTab =
+  | 'overview'
+  | 'map'
+  | 'schedule'
+  | 'scope'
+  | 'feedback'
+  | 'assets'
+  | 'logs'
+  | 'contract';
 
-const STORAGE_KEY = 'westwind_grounds_os_v1';
+const STORAGE_KEY = 'westwind_grounds_os_v2';
 
 function readInitialRole(): RoleMode {
   const params = new URLSearchParams(window.location.search);
@@ -56,13 +76,19 @@ interface PersistedState {
   assets: GeoAsset[];
   schedule: MonthlyTemplateRow[];
   logs: ServiceLog[];
+  feedback: HoaFeedbackItem[];
 }
 
 function loadPersisted(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return { assets: INITIAL_ASSETS, schedule: INITIAL_SCHEDULE, logs: INITIAL_LOGS };
+      return {
+        assets: INITIAL_ASSETS,
+        schedule: INITIAL_SCHEDULE,
+        logs: INITIAL_LOGS,
+        feedback: INITIAL_FEEDBACK,
+      };
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     return {
@@ -72,9 +98,15 @@ function loadPersisted(): PersistedState {
           ? parsed.schedule
           : INITIAL_SCHEDULE,
       logs: Array.isArray(parsed.logs) ? parsed.logs : INITIAL_LOGS,
+      feedback: Array.isArray(parsed.feedback) ? parsed.feedback : INITIAL_FEEDBACK,
     };
   } catch {
-    return { assets: INITIAL_ASSETS, schedule: INITIAL_SCHEDULE, logs: INITIAL_LOGS };
+    return {
+      assets: INITIAL_ASSETS,
+      schedule: INITIAL_SCHEDULE,
+      logs: INITIAL_LOGS,
+      feedback: INITIAL_FEEDBACK,
+    };
   }
 }
 
@@ -97,6 +129,7 @@ export function App() {
   });
   const [assetFilter, setAssetFilter] = useState<string>('all');
   const [logFilter, setLogFilter] = useState<string>('all');
+  const [copiedRoleLink, setCopiedRoleLink] = useState<RoleMode | null>(null);
 
   useEffect(() => {
     try {
@@ -224,19 +257,82 @@ export function App() {
   };
 
   const handleResetDemo = () => {
-    setState({ assets: INITIAL_ASSETS, schedule: INITIAL_SCHEDULE, logs: INITIAL_LOGS });
+    setState({
+      assets: INITIAL_ASSETS,
+      schedule: INITIAL_SCHEDULE,
+      logs: INITIAL_LOGS,
+      feedback: INITIAL_FEEDBACK,
+    });
     localStorage.removeItem(STORAGE_KEY);
-    showToast('Reset to Westwind Community proposal baseline');
+    showToast('Reset to Westwind Community baseline');
   };
+
+  const handleSubmitFeedback = (
+    payload: Omit<HoaFeedbackItem, 'id' | 'createdAt' | 'updatedAt' | 'status'>
+  ) => {
+    const now = new Date().toISOString();
+    const newItem: HoaFeedbackItem = {
+      ...payload,
+      id: `fb-${Date.now()}`,
+      status: 'new',
+      createdAt: now,
+      updatedAt: now,
+    };
+    setState((prev) => ({
+      ...prev,
+      feedback: [newItem, ...prev.feedback],
+    }));
+    showToast(`Submitted HOA feedback for ${payload.assetCode}`);
+  };
+
+  const handleUpdateFeedbackStatus = (
+    id: string,
+    status: FeedbackStatus,
+    adminNote?: string
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      feedback: prev.feedback.map((item) =>
+        item.id === id
+          ? { ...item, status, adminNote, updatedAt: new Date().toISOString() }
+          : item
+      ),
+    }));
+    showToast(`Updated feedback status to ${status.replace(/_/g, ' ')}`);
+  };
+
+  const copyPortalLink = async (mode: RoleMode) => {
+    const origin = window.location.origin;
+    const url =
+      mode === 'provider'
+        ? `${origin}/?mode=provider&token=WW-CREW-01`
+        : mode === 'board'
+          ? `${origin}/?mode=board&token=WW-BOARD-2027`
+          : `${origin}/?mode=admin`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedRoleLink(mode);
+      showToast(`Copied ${mode === 'provider' ? 'Service Provider' : mode === 'board' ? 'HOA Feedback' : 'Admin'} link`);
+      setTimeout(() => setCopiedRoleLink(null), 2000);
+    } catch {
+      showToast(url);
+    }
+  };
+
+  const openFeedbackCount = useMemo(
+    () => state.feedback.filter((f) => f.status !== 'resolved').length,
+    [state.feedback]
+  );
 
   const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'map', label: 'GPS & Earth Map', icon: <MapIcon className="w-4 h-4" /> },
     { id: 'schedule', label: '42-Visit Schedule', icon: <Calendar className="w-4 h-4" /> },
     { id: 'scope', label: 'Scope & Add-Ons', icon: <ClipboardCheck className="w-4 h-4" /> },
+    { id: 'feedback', label: 'HOA Feedback', icon: <MessageSquarePlus className="w-4 h-4" /> },
     { id: 'assets', label: 'Entrance Pins', icon: <Trees className="w-4 h-4" /> },
     { id: 'logs', label: 'Service & Photos', icon: <Activity className="w-4 h-4" /> },
-    { id: 'contract', label: 'Contract & Contacts', icon: <Building2 className="w-4 h-4" /> },
+    { id: 'contract', label: 'Details & Contacts', icon: <Building2 className="w-4 h-4" /> },
   ];
 
   const displayedAssets = state.assets.filter((a) => {
@@ -305,6 +401,11 @@ export function App() {
                   {item.icon}
                   {item.label}
                 </span>
+                {item.id === 'feedback' && openFeedbackCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950 font-mono-num">
+                    {openFeedbackCount}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -312,11 +413,11 @@ export function App() {
 
         <div className="p-4 border-t border-white/10 space-y-2 text-[11px]">
           <div className="rounded-xl bg-white/6 p-3 border border-white/10">
-            <div className="text-amber-300 font-bold">Firm thru Dec 25, 2026</div>
+            <div className="text-emerald-300 font-bold">Entrance Operations</div>
             <div className="text-emerald-100/80 mt-0.5 font-mono-num">
               42 visits/yr · 8 yd³ mulch
             </div>
-            <div className="text-emerald-100/60 mt-1">Entrance areas only · 12 trees</div>
+            <div className="text-emerald-100/60 mt-1">12 trees · Photos on request</div>
           </div>
           <a
             href={googleEarthUrl(MAP_CENTER[0], MAP_CENTER[1], 480)}
@@ -386,7 +487,14 @@ export function App() {
                 <Share2 className="w-3.5 h-3.5" /> Share
               </button>
 
-              {role !== 'board' && (
+              {role === 'board' ? (
+                <button
+                  onClick={() => setActiveTab('feedback')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5" /> Submit Feedback
+                </button>
+              ) : (
                 <button
                   onClick={() => setLogModal({ open: true, asset: null })}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0e2620] text-white hover:bg-[#184036] transition cursor-pointer"
@@ -402,23 +510,103 @@ export function App() {
         <main className="flex-1 p-4 sm:p-6 pb-24 lg:pb-8 max-w-7xl w-full mx-auto space-y-5">
           {activeTab === 'overview' && (
             <>
-              {/* Proposal Status Banner */}
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-start gap-2.5 text-xs text-amber-950">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-extrabold">
-                      Final Proposal Firm Through Dec 25, 2026 — Awaiting Board / Michael Thomas
-                    </span>{' '}
-                    · Sent Dec 17, 2026. Entrance areas only along Western Sky Blvd, Elgin, TX 78621.
+              {/* Dedicated Portal Links Strip */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="bg-white rounded-2xl border border-sky-200 p-4 shadow-xs flex flex-col justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                      <Wrench className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        Service Provider Link
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Crew check-in to log visits, mulch, trees, GPS & before/after photos.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => switchRole('provider')}
+                      className="flex-1 py-1.5 rounded-xl text-[11px] font-bold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer"
+                    >
+                      Open Crew View
+                    </button>
+                    <button
+                      onClick={() => copyPortalLink('provider')}
+                      className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer inline-flex items-center gap-1"
+                    >
+                      {copiedRoleLink === 'provider' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                      Copy
+                    </button>
                   </div>
                 </div>
-                <button
-                  onClick={() => setActiveTab('contract')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 cursor-pointer"
-                >
-                  View Contacts & Details
-                </button>
+
+                <div className="bg-white rounded-2xl border border-emerald-200 p-4 shadow-xs flex flex-col justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                      <MessageSquarePlus className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        HOA Feedback & Tracking Link
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        For SpectrumAM & HOA to track service progress and send feedback.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        switchRole('board');
+                        setActiveTab('feedback');
+                      }}
+                      className="flex-1 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
+                    >
+                      Open HOA Portal
+                    </button>
+                    <button
+                      onClick={() => copyPortalLink('board')}
+                      className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer inline-flex items-center gap-1"
+                    >
+                      {copiedRoleLink === 'board' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        Admin Tracker Link
+                      </div>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Track all 42 visits, crew photo logs, GPS pins & HOA feedback status.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => switchRole('admin')}
+                      className="flex-1 py-1.5 rounded-xl text-[11px] font-bold bg-[#0e2620] text-white hover:bg-[#173d33] cursor-pointer"
+                    >
+                      Open Admin View
+                    </button>
+                    <button
+                      onClick={() => copyPortalLink('admin')}
+                      className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer inline-flex items-center gap-1"
+                    >
+                      {copiedRoleLink === 'admin' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                      Copy
+                    </button>
+                  </div>
+                </div>
               </div>
 
               {/* KPI Cards */}
@@ -431,7 +619,7 @@ export function App() {
                     Entrance Only
                   </div>
                   <div className="text-[11px] text-emerald-700 font-semibold mt-1">
-                    ~1 ac turf est. · confirm on site
+                    ~1 ac entrance turf
                   </div>
                 </div>
 
@@ -444,7 +632,7 @@ export function App() {
                     <span className="text-sm font-bold text-slate-400">/ 42</span>
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    Assumed: 35 Mar–Oct + 7 Nov–Feb
+                    35 Mar–Oct · 7 Nov–Feb
                   </div>
                 </div>
 
@@ -469,7 +657,7 @@ export function App() {
                     {state.assets.length}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    {confirmOnSiteCount} pin(s) marked to confirm on site
+                    {openFeedbackCount} open HOA feedback item(s)
                   </div>
                 </div>
               </div>
@@ -605,6 +793,16 @@ export function App() {
           )}
 
           {activeTab === 'scope' && <ScopeView />}
+
+          {activeTab === 'feedback' && (
+            <HoaFeedbackView
+              assets={state.assets}
+              feedback={state.feedback}
+              role={role}
+              onSubmitFeedback={handleSubmitFeedback}
+              onUpdateStatus={handleUpdateFeedbackStatus}
+            />
+          )}
 
           {activeTab === 'assets' && (
             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">

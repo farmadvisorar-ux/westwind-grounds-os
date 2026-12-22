@@ -42,27 +42,27 @@ export function ShareLinksModal({
     icon: React.ReactNode;
   }[] = [
     {
-      id: 'board',
-      title: 'SpectrumAM / Board Read-Only Portal',
-      desc: 'Clean live view for Krystal Fernandez, Diana Johnson, and Michael Thomas — entrance map, 42-visit template, scope & photos.',
-      url: `${origin}/?mode=board&token=WW-BOARD-2027`,
-      badge: 'Read-Only',
-      icon: <Eye className="w-4 h-4 text-emerald-700" />,
-    },
-    {
       id: 'provider',
-      title: 'Field Crew / Provider Link',
-      desc: 'Mobile GPS check-in link for logging mowing visits, mulch yards, pruned trees, and before/after photos.',
+      title: 'Service Provider — Field Logging Link',
+      desc: 'Send to your crew to check in with GPS, log mowing visits, mulch yards, pruned trees, and upload before/after photos.',
       url: `${origin}/?mode=provider&token=WW-CREW-01`,
-      badge: 'Field Crew',
+      badge: 'Log Details',
       icon: <Wrench className="w-4 h-4 text-sky-700" />,
     },
     {
+      id: 'board',
+      title: 'HOA / SpectrumAM — Feedback & Tracking Link',
+      desc: 'Send to Krystal Fernandez, Diana Johnson, and Michael Thomas to track progress, view photos, and submit feedback or requests.',
+      url: `${origin}/?mode=board&token=WW-BOARD-2027`,
+      badge: 'Feedback + Track',
+      icon: <Eye className="w-4 h-4 text-emerald-700" />,
+    },
+    {
       id: 'admin',
-      title: 'Operations Admin View',
-      desc: 'Full control over GPS pins, schedule counters, and service logs.',
+      title: 'Admin — Full Operations Tracker Link',
+      desc: 'For your team to monitor 42-visit progress, review crew logs & photos, manage GPS pins, and respond to HOA feedback.',
       url: `${origin}/?mode=admin`,
-      badge: 'Full Access',
+      badge: 'Admin Track',
       icon: <ShieldCheck className="w-4 h-4 text-slate-800" />,
     },
   ];

@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  AlertTriangle,
   Calendar,
   CheckCircle2,
   Minus,
@@ -31,26 +30,6 @@ export function ScheduleView({ schedule, role, onAdjustCompleted }: ScheduleView
 
   return (
     <div className="space-y-5">
-      {/* Mandatory Assumption Banner */}
-      <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3.5 flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-        <div className="text-xs text-amber-950 space-y-1">
-          <div className="font-extrabold">
-            Working Assumption Template — Not Agreed in Contract
-          </div>
-          <p className="text-amber-900/90 leading-relaxed">
-            <strong>42 visits/yr</strong> is the only stated frequency in the proposal pack. No
-            visit weekday, start date, contract term, or seasonal split has been agreed yet. Below
-            is a labeled planning assumption:{' '}
-            <span className="font-bold">
-              weekly Mar–Oct ({growingVisits} visits) + biweekly Nov–Feb ({dormantVisits} visits) ={' '}
-              {totalPlanned} visits/yr
-            </span>
-            . Update once a weekday and seasonal cadence are confirmed.
-          </p>
-        </div>
-      </div>
-
       {/* Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
@@ -71,22 +50,22 @@ export function ScheduleView({ schedule, role, onAdjustCompleted }: ScheduleView
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Mar–Oct (Assumed)
+            Mar–Oct
           </div>
           <div className="text-2xl font-extrabold font-mono-num text-emerald-700 mt-1">
             {growingVisits} <span className="text-sm font-bold text-slate-500">visits</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Weekly mowing template</div>
+          <div className="text-[11px] text-slate-500 mt-1">Weekly mowing schedule</div>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Nov–Feb (Assumed)
+            Nov–Feb
           </div>
           <div className="text-2xl font-extrabold font-mono-num text-sky-700 mt-1">
             {dormantVisits} <span className="text-sm font-bold text-slate-500">visits</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-1">Biweekly dormant template</div>
+          <div className="text-[11px] text-slate-500 mt-1">Biweekly dormant schedule</div>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
@@ -106,10 +85,10 @@ export function ScheduleView({ schedule, role, onAdjustCompleted }: ScheduleView
           <div>
             <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-emerald-600" />
-              Annual Visit Distribution (Working Assumption)
+              Annual Visit Distribution (42 Visits/Yr)
             </h2>
             <p className="text-xs text-slate-500">
-              Start month shifts once board approves and confirms effective start date & weekday
+              Track completed mowing visits across growing and dormant seasons
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
@@ -192,14 +171,14 @@ export function ScheduleView({ schedule, role, onAdjustCompleted }: ScheduleView
         <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-extrabold text-slate-900">
-              Monthly Visit Template
+              Monthly Visit Schedule
             </h2>
             <p className="text-xs text-slate-500">
-              Track assumed visit counts against completed GPS-verified visits
+              Track planned visits against completed GPS-verified logs
             </p>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-            Assumed Split
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+            42 Visits/Yr
           </span>
         </div>
 

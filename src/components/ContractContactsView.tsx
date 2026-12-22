@@ -67,19 +67,15 @@ export function ContractContactsView() {
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Proposal Dates</div>
-            <div className="font-bold text-slate-900 mt-1">
-              Sent {CONTRACT_PROFILE.proposalSentDate}
-            </div>
-            <div className="text-[11px] text-amber-700 font-semibold">
-              Firm through {CONTRACT_PROFILE.proposalFirmThrough}
-            </div>
+            <div className="text-[10px] uppercase font-bold text-slate-400">Service Scope</div>
+            <div className="font-bold text-slate-900 mt-1">Entrance Areas Only</div>
+            <div className="text-[11px] text-slate-500">Western Sky Blvd off US-290</div>
           </div>
 
           <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-            <div className="text-[10px] uppercase font-bold text-slate-400">Start Date & Term</div>
-            <div className="font-bold text-red-700 mt-1">Not stated yet</div>
-            <div className="text-[11px] text-slate-500">Confirm on board approval</div>
+            <div className="text-[10px] uppercase font-bold text-slate-400">Documentation</div>
+            <div className="font-bold text-emerald-700 mt-1">Before / After Photos</div>
+            <div className="text-[11px] text-slate-500">Available on request in portal</div>
           </div>
         </div>
 
@@ -110,7 +106,7 @@ export function ContractContactsView() {
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Visit Frequency</span>
-              <span className="font-bold text-slate-900">42 visits/yr (no weekday agreed)</span>
+              <span className="font-bold text-slate-900">42 visits/yr</span>
             </div>
           </div>
         </div>

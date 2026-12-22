@@ -60,12 +60,40 @@ export interface ServiceLog {
   afterPhotoUrl?: string;
 }
 
+export type FeedbackCategory =
+  | 'quality_feedback'
+  | 'missed_spot'
+  | 'bed_mulch_request'
+  | 'tree_clearance'
+  | 'photo_request'
+  | 'addon_inquiry'
+  | 'general';
+
+export type FeedbackStatus = 'new' | 'in_review' | 'scheduled' | 'resolved';
+
+export interface HoaFeedbackItem {
+  id: string;
+  assetId: string;
+  assetCode: string;
+  assetName: string;
+  category: FeedbackCategory;
+  rating?: number;
+  submittedBy: string;
+  submitterEmail?: string;
+  message: string;
+  photoDataUrl?: string;
+  status: FeedbackStatus;
+  adminNote?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface MonthlyTemplateRow {
   id: string;
   month: string;
   short: string;
   season: 'growing' | 'dormant';
-  cadence: 'Weekly (assumed)' | 'Biweekly (assumed)';
+  cadence: 'Weekly' | 'Biweekly';
   plannedVisits: number;
   completedVisits: number;
   milestone?: string;
