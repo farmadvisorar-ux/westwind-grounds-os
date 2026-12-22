@@ -29,14 +29,14 @@ export function ScopeView() {
 
   return (
     <div className="space-y-5">
-      {/* Scope Boundary Header */}
+      {/* Service Overview Header */}
       <div className="bg-[#0e2620] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-[11px] uppercase tracking-wider font-bold text-emerald-300">
-            Contract Scope Boundary
+            Service Scope
           </div>
           <h2 className="text-lg font-extrabold tracking-tight mt-0.5">
-            {CONTRACT_PROFILE.scopeBoundary} — Western Sky Blvd, Elgin, TX 78621
+            Westwind Community — Western Sky Blvd, Elgin, TX 78621
           </h2>
           <p className="text-xs text-emerald-100/80 mt-1">
             Off US-290 (Travis County side) · Managed by {CONTRACT_PROFILE.managementCompany} ·

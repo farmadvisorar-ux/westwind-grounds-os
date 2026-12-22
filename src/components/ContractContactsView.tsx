@@ -82,8 +82,8 @@ export function ContractContactsView() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs">
           <div className="rounded-xl border border-slate-200/70 p-3.5 space-y-1.5">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500">Scope Boundary</span>
-              <span className="font-bold text-slate-900">{CONTRACT_PROFILE.scopeBoundary}</span>
+              <span className="text-slate-500">Service Area</span>
+              <span className="font-bold text-slate-900">Westwind Community Grounds</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Management</span>
