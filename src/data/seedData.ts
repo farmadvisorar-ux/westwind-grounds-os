@@ -3,7 +3,6 @@ import type {
   ContractProfile,
   GeoAsset,
   MonthlyTemplateRow,
-  PackGap,
   ServiceLog,
 } from '../types';
 
@@ -65,30 +64,6 @@ export const CONTACTS: ContactRecord[] = [
     organization: 'Westwind Community',
     email: 'hire_michael@yahoo.com',
     note: 'Harrison email bounces to him (Yahoo/DKIM). Awaiting board / Michael approval.',
-  },
-];
-
-export const PACK_GAPS: PackGap[] = [
-  {
-    id: 'gap-term',
-    title: 'No start date or contract term stated',
-    status: 'open',
-    summary: 'Effective start date and agreement length (e.g., 12 months) are not specified in the pack.',
-    detail: 'Confirm exact start date and term before scheduling the first billable month and locking the visit calendar.',
-  },
-  {
-    id: 'gap-schedule',
-    title: 'No visit weekday or seasonal split ever stated',
-    status: 'assumption_applied',
-    summary: 'Only "42 visits/yr" is stated in the proposal.',
-    detail: 'This app uses a clearly labeled working assumption template: weekly Mar–Oct (~35 visits) + biweekly Nov–Feb (~7 visits) = 42 visits/yr. Replace once a weekday and seasonal cadence are agreed.',
-  },
-  {
-    id: 'gap-acreage',
-    title: 'Acreage wrinkle to confirm on site',
-    status: 'confirm_on_site',
-    summary: '~1 acre of entrance turf is estimated — exact mowed footprint needs on-site walk confirmation.',
-    detail: 'Meet at Westwind Park to walk Western Sky Blvd entrance edges, median tips, and bed boundaries with SpectrumAM or board contact.',
   },
 ];
 

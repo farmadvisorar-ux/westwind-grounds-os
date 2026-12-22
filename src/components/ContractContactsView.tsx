@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import {
-  AlertTriangle,
   Building2,
   Check,
   Copy,
   Mail,
   Phone,
   Printer,
-  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
-import { CONTACTS, CONTRACT_PROFILE, PACK_GAPS } from '../data/seedData';
+import { CONTACTS, CONTRACT_PROFILE } from '../data/seedData';
 
 export function ContractContactsView() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -203,49 +201,6 @@ export function ContractContactsView() {
               {c.note && (
                 <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">{c.note}</p>
               )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Pack Gaps & Open Items */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
-            Gaps Labeled in the Proposal Pack ({PACK_GAPS.length})
-          </h3>
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-            <ShieldCheck className="w-3.5 h-3.5" /> Public scope & operations view (no financial figures)
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          {PACK_GAPS.map((gap) => (
-            <div
-              key={gap.id}
-              className={`rounded-xl border p-4 ${
-                gap.status === 'open'
-                  ? 'bg-red-50/60 border-red-200'
-                  : 'bg-amber-50/60 border-amber-200'
-              }`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-extrabold text-slate-900">{gap.title}</span>
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                    gap.status === 'open'
-                      ? 'bg-red-100 text-red-800'
-                      : gap.status === 'assumption_applied'
-                        ? 'bg-amber-100 text-amber-900'
-                        : 'bg-sky-100 text-sky-800'
-                  }`}
-                >
-                  {gap.status.replace(/_/g, ' ')}
-                </span>
-              </div>
-              <p className="text-xs font-semibold text-slate-700 mt-1">{gap.summary}</p>
-              <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">{gap.detail}</p>
             </div>
           ))}
         </div>

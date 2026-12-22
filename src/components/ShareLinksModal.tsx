@@ -60,7 +60,7 @@ export function ShareLinksModal({
     {
       id: 'admin',
       title: 'Operations Admin View',
-      desc: 'Full control over GPS pins, schedule counters, pack gaps, and service logs.',
+      desc: 'Full control over GPS pins, schedule counters, and service logs.',
       url: `${origin}/?mode=admin`,
       badge: 'Full Access',
       icon: <ShieldCheck className="w-4 h-4 text-slate-800" />,

@@ -24,7 +24,6 @@ import {
   INITIAL_LOGS,
   INITIAL_SCHEDULE,
   MAP_CENTER,
-  PACK_GAPS,
 } from './data/seedData';
 import type { GeoAsset, MonthlyTemplateRow, RoleMode, ServiceLog } from './types';
 import {
@@ -306,11 +305,6 @@ export function App() {
                   {item.icon}
                   {item.label}
                 </span>
-                {item.id === 'contract' && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950 font-mono-num">
-                    {PACK_GAPS.length}
-                  </span>
-                )}
               </button>
             );
           })}
@@ -416,15 +410,14 @@ export function App() {
                     <span className="font-extrabold">
                       Final Proposal Firm Through Dec 25, 2026 — Awaiting Board / Michael Thomas
                     </span>{' '}
-                    · Sent Dec 17, 2026. {PACK_GAPS.length} pack gaps labeled (no start date/term,
-                    no weekday/seasonal split, ~1 ac turf to confirm on site).
+                    · Sent Dec 17, 2026. Entrance areas only along Western Sky Blvd, Elgin, TX 78621.
                   </div>
                 </div>
                 <button
                   onClick={() => setActiveTab('contract')}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 cursor-pointer"
                 >
-                  Review Gaps & Contacts
+                  View Contacts & Details
                 </button>
               </div>
 
@@ -470,13 +463,13 @@ export function App() {
 
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Pack Gaps / Site Checks
+                    Entrance GPS Pins
                   </div>
-                  <div className="text-2xl font-extrabold font-mono-num text-amber-600 mt-1">
-                    {PACK_GAPS.length}
+                  <div className="text-2xl font-extrabold font-mono-num text-emerald-700 mt-1">
+                    {state.assets.length}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    {confirmOnSiteCount} pin(s) flagged to confirm on site
+                    {confirmOnSiteCount} pin(s) marked to confirm on site
                   </div>
                 </div>
               </div>
