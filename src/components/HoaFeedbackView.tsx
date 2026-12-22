@@ -49,7 +49,7 @@ export function HoaFeedbackView({
 }: HoaFeedbackViewProps) {
   const [assetId, setAssetId] = useState(assets[0]?.id ?? '');
   const [category, setCategory] = useState<FeedbackCategory>('quality_feedback');
-  const [rating, setRating] = useState<number>(5);
+  const [rating, setRating] = useState<number>(0);
   const [submittedBy, setSubmittedBy] = useState('');
   const [submitterEmail, setSubmitterEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -77,7 +77,7 @@ export function HoaFeedbackView({
       assetCode: activeAsset.code,
       assetName: activeAsset.name,
       category,
-      rating,
+      rating: rating > 0 ? rating : undefined,
       submittedBy: submittedBy.trim() || 'HOA / SpectrumAM Contact',
       submitterEmail: submitterEmail.trim() || undefined,
       message: message.trim(),
@@ -191,7 +191,7 @@ export function HoaFeedbackView({
                   </button>
                 ))}
                 <span className="text-[11px] font-semibold text-slate-500 ml-1">
-                  {rating}/5
+                  {rating > 0 ? `${rating}/5` : 'Optional'}
                 </span>
               </div>
             </div>
@@ -204,7 +204,7 @@ export function HoaFeedbackView({
                 <input
                   value={submittedBy}
                   onChange={(e) => setSubmittedBy(e.target.value)}
-                  placeholder="e.g. Krystal / Diana"
+                  placeholder="Your name"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
                 />
               </div>

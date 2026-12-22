@@ -110,11 +110,16 @@ export function ContractContactsView() {
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Dallas Phone</span>
-              <span className="font-semibold text-amber-700">{CONTRACT_PROFILE.providerPhoneNote}</span>
+              <a
+                href="tel:9726705143"
+                className="font-mono-num font-bold text-emerald-700 hover:underline"
+              >
+                972-670-5143
+              </a>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">TDA / Irrigator</span>
-              <span className="font-semibold text-amber-700 text-right">On file — verify # prior to award</span>
+              <span className="font-semibold text-slate-800 text-right">On file (available on request)</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500">Trees & Mulch</span>

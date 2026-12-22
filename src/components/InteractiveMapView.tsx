@@ -189,7 +189,26 @@ export function InteractiveMapView({
     const layer = zoneLayerRef.current;
     if (!layer) return;
     layer.clearLayers();
-    // Removed approximate rectangle overlay that crossed US-290; verify exact service boundaries in Google Earth 3D.
+    if (!showZone) return;
+
+    // Highlighted service corridor north of US-290 along Western Sky Blvd (does not cross US-290)
+    const servicePoly: [number, number][] = [
+      [30.3510, -97.41495],
+      [30.3510, -97.41345],
+      [30.3532, -97.41355],
+      [30.3532, -97.41505],
+    ];
+    const poly = L.polygon(servicePoly, {
+      color: '#10b981',
+      weight: 2.5,
+      fillColor: '#10b981',
+      fillOpacity: 0.16,
+    });
+    poly.bindTooltip(
+      '<div style="font-size:11px;font-weight:700;">Highlighted Service Areas<br/><span style="font-weight:500;color:#475569;">Common, cul-de-sac, corridor &amp; park-green areas</span></div>',
+      { sticky: true }
+    );
+    poly.addTo(layer);
   }, [showZone]);
 
   useEffect(() => {
