@@ -650,13 +650,13 @@ export function App() {
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Scope Boundary
+                    Service Area
                   </div>
                   <div className="text-xl font-extrabold text-slate-900 mt-1">
-                    Entrance Only
+                    Western Sky
                   </div>
                   <div className="text-[11px] text-emerald-700 font-semibold mt-1">
-                    ~1 ac entrance turf
+                    ~1 ac turf · Elgin, TX
                   </div>
                 </div>
 

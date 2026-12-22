@@ -24,7 +24,7 @@ export const CONTRACT_PROFILE: ContractProfile = {
   streetCorridor: 'Western Sky Blvd',
   cityStateZip: 'Elgin, TX 78621',
   highwayAccess: 'Off US-290 (Travis County side)',
-  scopeBoundary: 'Entrance areas only',
+  scopeBoundary: 'Westwind Community Grounds',
   meetingPoint: 'Westwind Park',
   managementCompany: 'SpectrumAM',
   estimatedTurfNote: '~1 acre entrance turf (estimated)',
@@ -73,7 +73,7 @@ export const INCLUDED_SCOPE = [
     id: 'inc-mow',
     title: '42 Mowing Visits / Year',
     subtitle: 'Mow, edge, trim, and blow',
-    detail: 'Routine turf service for Westwind Community entrance areas only along Western Sky Blvd off US-290.',
+    detail: 'Routine turf service for Westwind Community along Western Sky Blvd off US-290.',
     metric: '42 visits/yr',
   },
   {
@@ -152,7 +152,7 @@ export const INITIAL_ASSETS: GeoAsset[] = [
     status: 'confirm_on_site',
     quantityLabel: '~1.0 ac est.',
     areaNote: 'Estimated entrance turf — acreage wrinkle to confirm on site',
-    notes: 'Entrance areas only. Mow, edge, trim, blow (42 visits/yr). Verify exact turf boundary on site walk.',
+    notes: 'Mow, edge, trim, blow (42 visits/yr). Verify exact turf boundary on site walk.',
     verified: false,
   },
   {

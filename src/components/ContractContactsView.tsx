@@ -68,7 +68,7 @@ export function ContractContactsView() {
 
           <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
             <div className="text-[10px] uppercase font-bold text-slate-400">Service Scope</div>
-            <div className="font-bold text-slate-900 mt-1">Entrance Areas Only</div>
+            <div className="font-bold text-slate-900 mt-1">Westwind Community Grounds</div>
             <div className="text-[11px] text-slate-500">Western Sky Blvd off US-290</div>
           </div>
 

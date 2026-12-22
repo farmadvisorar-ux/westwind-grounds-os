@@ -198,7 +198,7 @@ export function InteractiveMapView({
       fillOpacity: 0.14,
     });
     poly.bindTooltip(
-      '<div style="font-size:11px;font-weight:700;">Entrance Areas Only (~1 ac est.)<br/><span style="font-weight:500;color:#475569;">Confirm exact boundary on site</span></div>',
+      '<div style="font-size:11px;font-weight:700;">Entrance Service Zone (~1 ac est.)<br/><span style="font-weight:500;color:#475569;">Western Sky Blvd reference boundary</span></div>',
       { sticky: true }
     );
     poly.addTo(layer);
